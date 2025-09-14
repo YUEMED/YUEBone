@@ -1,0 +1,14 @@
+# TotalSegmentator Docker container for YUEBone Core
+FROM wasserth/totalsegmentator:latest
+
+# Install additional dependencies for API wrapper
+RUN pip install fastapi uvicorn python-multipart
+
+# Create API wrapper script
+COPY totalsegmentator_api.py /app/totalsegmentator_api.py
+
+# Expose API port
+EXPOSE 8000
+
+# Run API server
+CMD ["python", "/app/totalsegmentator_api.py"]

@@ -1,0 +1,2 @@
+[console_scripts]
+yuebone = yuebone_core.cli:main
